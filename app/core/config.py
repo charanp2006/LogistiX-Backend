@@ -12,5 +12,9 @@ class Settings(BaseSettings):
     environment: Literal["local", "test", "staging", "production"] = "local"
     database_url: SecretStr | None = None
 
+    local_path: str = "logistix.local.sqlite"
+    supabase_url: str = ""
+    publishable_key: str = ""
+
 
 settings = Settings()

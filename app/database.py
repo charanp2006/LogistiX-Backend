@@ -15,7 +15,9 @@ def engine() -> Engine:
         settings.database_url.get_secret_value(),
         pool_pre_ping=True,
         pool_timeout=3,
-        connect_args={"connect_timeout": 3},
+        connect_args={"timeout": 5}
+        if "+pg8000" in settings.database_url.get_secret_value()
+        else {"connect_timeout": 3},
     )
 
 

@@ -5,8 +5,10 @@ from pydantic import BaseModel
 
 from app import database
 from app.core.config import settings
+from app.operations import router
 
-app = FastAPI(title="LogistiX", version="0.1.0")
+app = FastAPI(title="LogistiX", version="0.2.0")
+app.include_router(router)
 
 
 class Liveness(BaseModel):
